@@ -3,6 +3,7 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
+Required Node.js ≥ 16 (recomended 18 o 20) and npm ≥ 8
 
 In the project directory, you can run:
 
