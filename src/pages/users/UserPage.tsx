@@ -13,6 +13,8 @@ import { UserForm } from '../../components/user-form/UserForm';
 import { ModalBasic } from '../../components/modal-basic/ModalBasic';
 import { UserFormValues } from '../../interfaces/user-form-values.interface';
 
+import { getAllUsersApi } from "../../api/user.api";
+
 
 const columns: ColumnsInterface[] = [
   { dataKey: 1, label: 'Picture', width: "10%" }, // large
@@ -68,8 +70,8 @@ export function UserPage() {
   const openCloseModalDelete = () => setShowModalDelete((prev) => !prev);
 
   useEffect(() => {
-    getAllUsersListApiRandom();
-    // getUsersListBackend();
+    //getAllUsersListApiRandom();
+    getUsersListBackend();
   }, [numberParam]);
 
   const getAllUsersListApiRandom = () => {
@@ -88,6 +90,16 @@ export function UserPage() {
     //   setUsers(response.results);
     //   setLoading(false);
     // });
+    setLoading(true);
+  getAllUsersApi()
+    .then((response) => {
+      setUsers(response); // 👈 aquí guardas tu lista del backend
+      setLoading(false);
+    })
+    .catch((error) => {
+      console.error("Error al traer usuarios:", error);
+      setLoading(false);
+    });
   }
 
    const handleNumberParam = (event: any) => {
@@ -192,23 +204,19 @@ export function UserPage() {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {usersRandom.map((u) => (
-                      <StyledTableRow key={u.login.uuid}>
+                      {users.map((u) => (
+                      <StyledTableRow key={u.uuid}>
                         <StyledTableCell align="left">
-                          <Avatar alt={u.name.first +" "+ u.name.last} src={u.picture.large}
+                          <Avatar alt={u.first_name + " " + u.last_name} src={u.picture_large}
                             sx={{ width: 45, height: 45 }} 
-                        /></StyledTableCell>
-                        <StyledTableCell align='left'>{u.name.title +". "+ u.name.first +" "+ u.name.last}</StyledTableCell>
+                          />
+                        </StyledTableCell>
+                        <StyledTableCell align="left">{u.name_title + ". " + u.first_name + " " + u.last_name}</StyledTableCell>
                         <StyledTableCell align="left">{u.phone}</StyledTableCell>
-                        <StyledTableCell align="left">{ u.gender === "male" ? (<Male color='info' />) : (<Female color='secondary' />) }</StyledTableCell>
+                        <StyledTableCell align="left">{u.gender}</StyledTableCell>
                         <StyledTableCell align="left">{u.email}</StyledTableCell>
-                        <StyledTableCell align="left">{u.location.state +", "+ u.location.city +", CP "+ u.location.postcode}</StyledTableCell>
+                        <StyledTableCell align="left">{u.state + ", " + u.city + ", CP " + u.postcode}</StyledTableCell>
                         <StyledTableCell align="left">
-                          <Stack direction="row" spacing={3}>
-                            <IconButton><Visibility color='info' onClick={() => openViewUser(u)} /></IconButton>
-                            <IconButton onClick={() => openEditUser(u)}><Edit color='warning' /></IconButton>
-                            <IconButton onClick={() => openDeleteUser(u)}><Delete color="error" /></IconButton>
-                          </Stack>
 
                         </StyledTableCell>
                       </StyledTableRow>
